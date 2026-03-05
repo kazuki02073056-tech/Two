@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Animal Battlers</title>
+    <style>
+        body { background: #27ae60; font-family: 'Hiragino Kaku Gothic ProN', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        #game-container { background: #f1f1f1; padding: 20px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); width: 400px; text-align: center; border: 5px solid #2ecc71; }
+        .stats { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .hp-bar { width: 100px; height: 15px; background: #ddd; border-radius: 10px; overflow: hidden; margin: 5px auto; }
+        .hp-fill { height: 100%; background: #e74c3c; width: 100%; transition: width 0.3s; }
+        .arena { font-size: 50px; margin: 20px 0; min-height: 80px; }
+        .controls { display: flex; justify-content: space-around; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; border-radius: 8px; border: none; background: #3498db; color: white; transition: 0.2s; }
+        button:hover { background: #2980b9; transform: scale(1.1); }
+        button:disabled { background: #95a5a6; cursor: not-allowed; }
+        #log { margin-top: 15px; font-size: 14px; color: #333; height: 40px; }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <h2>アニマル・バトル！</h2>
+    
+    <div class="stats">
+        <div>
+            <strong>プレイヤー</strong>
+            <div class="hp-bar"><div id="p-hp-fill" class="hp-fill"></div></div>
+            <div id="p-hp-text">HP: 100</div>
+        </div>
+        <div>
+            <strong>ライバル</strong>
+            <div class="hp-bar"><div id="e-hp-fill" class="hp-fill"></div></div>
+            <div id="e-hp-text">HP: 100</div>
+        </div>
+    </div>
+
+    <div class="arena">
+        <span id="p-sprite">🦁</span> VS <span id="e-sprite">🐯</span>
+    </div>
+
+    <div id="log">技を選んで攻撃しよう！</div>
+
+    <div class="controls" id="btn-group">
+        <button onclick="playRound('rock')">👊 叩き</button>
+        <button onclick="playRound('paper')">✋ 投げ</button>
+        <button onclick="playRound('scissors')">✌️ 突き</button>
+    </div>
+    
+    <button id="reset-btn" style="display:none; margin-top:20px; width:100%;" onclick="resetGame()">もう一度戦う</button>
+</div>
+
+<script>
+    let playerHp = 100;
+    let enemyHp = 100;
+    const moves = { rock: "👊 叩き", scissors: "✌️ 突き", paper: "✋ 投げ" };
+
+    function playRound(playerChoice) {
+        const choices = ['rock', 'paper', 'scissors'];
+        const enemyChoice = choices[Math.floor(Math.random() * 3)];
+        let resultMsg = "";
+        let damage = 25;
+
+        // ジャンケン判定 (ムシキング方式: 勝てば大ダメージ、あいこは小ダメージ)
+        if (playerChoice === enemyChoice) {
+            resultMsg = "【あいこ】お互いに少しダメージ！";
+            playerHp -= 10;
+            enemyHp -= 10;
+        } else if (
+            (playerChoice === 'rock' && enemyChoice === 'scissors
